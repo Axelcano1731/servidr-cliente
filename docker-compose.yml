@@ -1,0 +1,34 @@
+version: "3.9"
+
+networks:
+  counter-net:
+    driver: bridge
+
+services:
+
+  # ── Servidor de notificaciones UDP ────────────────────────────────────────────
+  servidor_udp:
+    build: .
+    container_name: servidor_udp
+    command: python servidor_udp.py
+    ports:
+      - "6001:6001/udp"
+    networks:
+      - counter-net
+    restart: unless-stopped
+
+  # ── Servidor TCP principal ─────────────────────────────────────────────────────
+  servidor_tcp:
+    build: .
+    container_name: servidor_tcp
+    command: python servidor_tcp.py
+    ports:
+      - "6000:6000"
+    depends_on:
+      - servidor_udp
+    networks:
+      - counter-net
+    restart: unless-stopped
+    environment:
+      # El servidor TCP usará el nombre del servicio para resolver al servidor UDP
+      - UDP_HOST=servidor_udp
