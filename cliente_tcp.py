@@ -14,7 +14,7 @@ import sys
 import logging
 
 # ── Configuración por defecto ──────────────────────────────────────────────────
-DEFAULT_HOST = "localhost"
+DEFAULT_HOST = "192.168.1.9"
 DEFAULT_PORT = 6000
 BUFFER_SIZE = 1024
 
@@ -24,7 +24,7 @@ logging.basicConfig(
     format="%(asctime)s [TCP-Client] %(message)s",
     datefmt="%H:%M:%S",
 )
-log = logging.getLogger(__name__)
+log = logging.getLogger(_name_)
 
 
 # ── Funciones auxiliares ───────────────────────────────────────────────────────
@@ -119,5 +119,5 @@ def main() -> None:
         sys.exit(1)
 
 
-if __name__ == "__main__":
+if _name_ == "_main_":
     main()

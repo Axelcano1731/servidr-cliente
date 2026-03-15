@@ -17,8 +17,8 @@ import logging
 # ── Configuración ──────────────────────────────────────────────────────────────
 TCP_HOST = "0.0.0.0"
 TCP_PORT = 6000
-# En Docker Compose usa el nombre del servicio; localmente usa "localhost"
-UDP_NOTIF_HOST = os.environ.get("UDP_HOST", "localhost")
+# En Docker Compose usa el nombre del servicio; localmente usa "192.168.1.9"
+UDP_NOTIF_HOST = os.environ.get("UDP_HOST", "192.168.1.9")
 UDP_NOTIF_PORT = 6001
 BUFFER_SIZE = 1024
 
