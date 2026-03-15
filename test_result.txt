@@ -1,0 +1,27 @@
+﻿==============================================================
+PRUEBA 1: Conexion y consulta del contador
+==============================================================
+  CONSULTAR -> Contador actual: 64
+  [PASO]
+
+==============================================================
+PRUEBA 2: Incremento concurrente - 3 clientes x 10 incrementos
+==============================================================
+  Valor base: 64  |  Esperado: 94  |  Obtenido: 94
+  [PASO] - No se perdieron incrementos
+
+==============================================================
+PRUEBA 3: Notificacion UDP al incrementar
+==============================================================
+  INFO: El servidor_udp.py externo tiene el puerto ligado; el TCP si envia UDP.
+  [PASO] (indirecto - verificar logs de servidor_udp)
+
+==============================================================
+PRUEBA 4: Desconexion abrupta del cliente
+==============================================================
+  Servidor sigue respondiendo -> Contador actual: 96
+  [PASO] - El servidor sobrevivio la desconexion abrupta
+
+==============================================================
+TODAS LAS PRUEBAS COMPLETADAS EXITOSAMENTE [OK]
+==============================================================

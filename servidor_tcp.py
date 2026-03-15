@@ -9,6 +9,7 @@ Servidor TCP principal del sistema distribuido de monitoreo de contadores.
 - Al incrementar, notifica al servidor UDP mediante un datagrama.
 """
 
+import os
 import socket
 import threading
 import logging
@@ -16,7 +17,8 @@ import logging
 # ── Configuración ──────────────────────────────────────────────────────────────
 TCP_HOST = "0.0.0.0"
 TCP_PORT = 6000
-UDP_NOTIF_HOST = "servidor_udp"   # nombre del servicio en docker-compose
+# En Docker Compose usa el nombre del servicio; localmente usa "localhost"
+UDP_NOTIF_HOST = os.environ.get("UDP_HOST", "localhost")
 UDP_NOTIF_PORT = 6001
 BUFFER_SIZE = 1024
 
